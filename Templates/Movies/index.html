@@ -1,0 +1,309 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popcorn | Movie Library</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #101014;
+            color: #eeeeF5;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+
+        nav {
+            height: 75px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #17171e;
+            border-bottom: 1px solid #292833;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            color: #a78bfa;
+        }
+
+        .logo span {
+            color: #34d399;
+        }
+
+        .nav-label {
+            color: #9996aa;
+            font-size: 14px;
+        }
+
+        /* Main content */
+
+        main {
+            width: 84%;
+            max-width: 1400px;
+            margin: 55px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 35px;
+        }
+
+        .page-heading h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .page-heading p {
+            color: #9996aa;
+            font-size: 14px;
+        }
+
+        /* Movie grid */
+
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        /* Movie card */
+
+        .movie-card {
+            background: #1a1a23;
+            border: 1px solid #302d3b;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-5px);
+            border-color: #8b5cf6;
+        }
+
+        /* Poster placeholder */
+
+        .poster {
+            height: 300px;
+            background: linear-gradient(145deg, #31245a, #101d27, #064e3b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .poster-letter {
+            font-size: 90px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.18);
+        }
+
+        .age-rating {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(16, 16, 20, 0.85);
+            color: #34d399;
+            border: 1px solid #34d399;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        /* Movie information */
+
+        .movie-info {
+            padding: 18px;
+        }
+
+        .movie-info h2 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .movie-meta {
+            color: #9996aa;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .genres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+        }
+
+        .genre-tag {
+            background: #292438;
+            color: #c4b5fd;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 11px;
+        }
+
+        .movie-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #302d3b;
+            padding-top: 13px;
+        }
+
+        .score {
+            color: #34d399;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .score span {
+            color: #9996aa;
+            font-size: 12px;
+            font-weight: normal;
+        }
+
+        .runtime {
+            color: #9996aa;
+            font-size: 12px;
+        }
+
+        /* Empty library */
+
+        .empty-library {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 70px 20px;
+            background: #1a1a23;
+            border: 1px dashed #454052;
+            border-radius: 12px;
+            color: #9996aa;
+        }
+
+        .empty-library h2 {
+            color: #c4b5fd;
+            margin-bottom: 12px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 600px) {
+            main {
+                width: 90%;
+                margin-top: 35px;
+            }
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .movie-grid {
+                grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+                gap: 14px;
+            }
+
+            .poster {
+                height: 220px;
+            }
+
+            .movie-info {
+                padding: 12px;
+            }
+
+            .movie-info h2 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">POP<span>CORN</span></div>
+        <div class="nav-label">YOUR PERSONAL MOVIE LIBRARY</div>
+    </nav>
+
+    <main>
+
+        <section class="page-heading">
+            <h1>Movie Collection</h1>
+            <p>Explore your collection of movies.</p>
+        </section>
+
+        <section class="movie-grid">
+
+            {% for movie in movies %}
+
+                <article class="movie-card">
+
+                    <div class="poster">
+                        <div class="poster-letter">
+                            {{ movie.title|slice:":1" }}
+                        </div>
+
+                        <div class="age-rating">
+                            {{ movie.ageRating }}
+                        </div>
+                    </div>
+
+                    <div class="movie-info">
+
+                        <h2>{{ movie.title }}</h2>
+
+                        <div class="movie-meta">
+                            {{ movie.releaseDate|date:"Y" }}
+                        </div>
+
+                        <div class="genres">
+                            {% for genre in movie.genre.all %}
+                                <span class="genre-tag">
+                                    {{ genre.title }}
+                                </span>
+                            {% endfor %}
+                        </div>
+
+                        <div class="movie-footer">
+
+                            <div class="score">
+                                ★ {{ movie.score }}
+                                <span>/ 10</span>
+                            </div>
+
+                            <div class="runtime">
+                                {{ movie.duration }} min
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty-library">
+                    <h2>Your library is empty</h2>
+                    <p>There are no movies to display yet.</p>
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+```

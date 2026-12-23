@@ -1,3 +1,5 @@
-from django.contrib import admin
+from django.contrib import admin #type:ignore
+from .models import Person, Role
 
-# Register your models here.
+admin.site.register(Person)
+admin.site.register(Role)

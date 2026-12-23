@@ -2,7 +2,10 @@ from django.db import models # type: ignore
 from django.core.validators import MinValueValidator, MaxValueValidator # type: ignore
 
 class Genre(models.Model):
-    title = models.CharField(255)
+    title = models.CharField(max_length=25)
+
+    def __str__(self):
+        return self.title
 
 class Movie(models.Model):
     title =          models.CharField(max_length=255)
@@ -13,6 +16,9 @@ class Movie(models.Model):
     genre =          models.ManyToManyField(Genre)
     actors =         models.ManyToManyField('People.Person', related_name='actedMovies')
     directors =      models.ManyToManyField('People.person', related_name='directedMovies')
+
+    def __str__(self):
+        return self.title
 
 class Series(models.Model):
     title =          models.CharField(max_length=255)
@@ -25,6 +31,9 @@ class Series(models.Model):
     genre =          models.ManyToManyField(Genre)
     actors =         models.ManyToManyField('People.Person', related_name='actedSeries')
     directors =      models.ManyToManyField('People.person', related_name='directedSeries')
+
+    def __str__(self):
+        return self.title
 
 class Episode(models.Model):
     pass
